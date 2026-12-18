@@ -5,7 +5,7 @@
 // Đủ 25 món: 2 bàn to, 5 bàn nhỏ, 4 bàn đôi, 2 tủ dài, 2 tủ nhỏ + 2 ghế GĐ + 8 ghế NV.
 
 export const LAYOUT_PRESETS = {
-  // 1. Hiện trạng (5 bàn đôi cách Mặt A 1.5 viên + 4 bàn nhỏ đối nhau bắt đầu từ ô thứ 4 từ Mặt C -> tổng 27 món)
+  // 1. Phương án tối ưu 15 chỗ (5 bàn đôi tách 2 cụm + 4 bàn đơn 2x2 cuối phòng + 2 bàn Sếp + 4 tủ -> 30 món, 15 ghế, 0 va chạm)
   current: [
     { type: 'exec_desk', x: -2, z: 4.5, rotDeg: 270 },
     { type: 'exec_chair', x: -2.7, z: 4.4, rotDeg: 90 },
@@ -15,25 +15,32 @@ export const LAYOUT_PRESETS = {
     { type: 'cabinet_orange_4', x: -1.43, z: -3.8, rotDeg: 90 },
     { type: 'cabinet_orange_drawer', x: 0.7, z: -5.5, rotDeg: 0 },
     { type: 'cabinet_orange_drawer', x: 2.88, z: -2.85, rotDeg: -90 },
-    { type: 'team_desk', x: 0.65, z: 4.5, rotDeg: 90 },
-    { type: 'team_desk', x: 0.65, z: 3.48, rotDeg: 90 },
-    { type: 'team_desk', x: 0.65, z: 2.46, rotDeg: 90 },
-    { type: 'team_desk', x: 0.65, z: 1.44, rotDeg: 90 },
-    { type: 'team_desk', x: 0.65, z: 0.42, rotDeg: 90 },
-    { type: 'white_desk', x: 0.35, z: -3.65, rotDeg: 90 },
-    { type: 'white_desk', x: 0.95, z: -3.65, rotDeg: -90 },
-    { type: 'white_desk', x: 0.35, z: -2.43, rotDeg: 90 },
-    { type: 'white_desk', x: 0.95, z: -2.43, rotDeg: -90 },
-    { type: 'staff_chair', x: -0.3, z: 4.5, rotDeg: 90 },
-    { type: 'staff_chair', x: 1.6, z: 4.5, rotDeg: -90 },
-    { type: 'staff_chair', x: -0.3, z: 3.48, rotDeg: 90 },
-    { type: 'staff_chair', x: 1.6, z: 3.48, rotDeg: -90 },
-    { type: 'staff_chair', x: -0.3, z: 2.46, rotDeg: 90 },
-    { type: 'staff_chair', x: 1.6, z: 2.46, rotDeg: -90 },
-    { type: 'staff_chair', x: -0.3, z: 1.44, rotDeg: 90 },
-    { type: 'staff_chair', x: 1.6, z: 1.44, rotDeg: -90 },
-    { type: 'staff_chair', x: -0.3, z: 0.42, rotDeg: 90 },
-    { type: 'staff_chair', x: 1.6, z: 0.42, rotDeg: -90 },
+    // Cụm trước: 3 bàn đôi (6 chỗ)
+    { type: 'team_desk', x: 0.75, z: 4.1, rotDeg: 90 },
+    { type: 'team_desk', x: 0.75, z: 3.08, rotDeg: 90 },
+    { type: 'team_desk', x: 0.75, z: 2.06, rotDeg: 90 },
+    // Cụm giữa: 2 bàn đôi (4 chỗ), chừa lối đi ngang 1.16m ở giữa phòng
+    { type: 'team_desk', x: 0.75, z: -0.1, rotDeg: 90 },
+    { type: 'team_desk', x: 0.75, z: -1.12, rotDeg: 90 },
+    // Cụm sau: 4 bàn đơn ghép 2x2 (3 chỗ ngồi + 1 bàn vận hành máy chiếu/monitor)
+    { type: 'white_desk', x: 0.15, z: -3.4, rotDeg: 180 },
+    { type: 'white_desk', x: 1.37, z: -3.4, rotDeg: 180 },
+    { type: 'white_desk', x: 0.15, z: -4.02, rotDeg: 0 },
+    { type: 'white_desk', x: 1.37, z: -4.02, rotDeg: 0 },
+    // 13 ghế nhân viên (+ 2 ghế GĐ = 15 chỗ ngồi)
+    { type: 'staff_chair', x: -0.2, z: 4.1, rotDeg: 90 },
+    { type: 'staff_chair', x: 1.7, z: 4.1, rotDeg: -90 },
+    { type: 'staff_chair', x: -0.2, z: 3.08, rotDeg: 90 },
+    { type: 'staff_chair', x: 1.7, z: 3.08, rotDeg: -90 },
+    { type: 'staff_chair', x: -0.2, z: 2.06, rotDeg: 90 },
+    { type: 'staff_chair', x: 1.7, z: 2.06, rotDeg: -90 },
+    { type: 'staff_chair', x: -0.2, z: -0.1, rotDeg: 90 },
+    { type: 'staff_chair', x: 1.7, z: -0.1, rotDeg: -90 },
+    { type: 'staff_chair', x: -0.2, z: -1.12, rotDeg: 90 },
+    { type: 'staff_chair', x: 1.7, z: -1.12, rotDeg: -90 },
+    { type: 'staff_chair', x: 0.15, z: -2.6, rotDeg: 180 },
+    { type: 'staff_chair', x: 1.37, z: -2.6, rotDeg: 180 },
+    { type: 'staff_chair', x: 0.15, z: -4.82, rotDeg: 0 },
   ],
 
   // 2. Tối ưu lối đi: Chia 2 cụm bàn đôi + Hành lang giữa >= 1.4m

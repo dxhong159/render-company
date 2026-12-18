@@ -1,0 +1,8 @@
+IMG_*
+*.MOV
+*.JPG
+*.HEIC
+office-layout-*.png
+dist
+PROJECT_LOG.md
+.DS_Store

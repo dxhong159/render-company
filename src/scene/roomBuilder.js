@@ -452,6 +452,83 @@ export function buildRoom() {
   doorLeaf.position.set(doorX, doorH / 2, halfL - 0.04);
   roomGroup.add(doorLeaf);
 
+  // Màn chiếu cỡ lớn (rộng 3.00m, cao hết trần 2.68m do trần phòng cao 2.90m) treo trên Mặt A (X = 0.45, tránh cửa phòng họp)
+  const screenGroup = new THREE.Group();
+  const screenX = 0.45;
+  const screenZ = halfL - 0.11;
+  const screenW = 3.0;
+  const screenH = 2.68;
+  const screenTopY = 2.80;
+
+  const casing = new THREE.Mesh(
+    new THREE.BoxGeometry(screenW + 0.14, 0.09, 0.09),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4, metalness: 0.2 })
+  );
+  casing.position.set(screenX, screenTopY + 0.045, screenZ);
+  screenGroup.add(casing);
+
+  const blackBorder = new THREE.Mesh(
+    new THREE.BoxGeometry(screenW + 0.08, screenH + 0.08, 0.014),
+    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 })
+  );
+  blackBorder.position.set(screenX, screenTopY - screenH / 2, screenZ);
+  screenGroup.add(blackBorder);
+
+  const screenCloth = new THREE.Mesh(
+    new THREE.BoxGeometry(screenW, screenH, 0.018),
+    new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.65, emissive: 0x1e293b, emissiveIntensity: 0.08 })
+  );
+  screenCloth.position.set(screenX, screenTopY - screenH / 2, screenZ - 0.002);
+  screenGroup.add(screenCloth);
+
+  const bottomBar = new THREE.Mesh(
+    new THREE.BoxGeometry(screenW + 0.1, 0.035, 0.035),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
+  );
+  bottomBar.position.set(screenX, screenTopY - screenH - 0.04, screenZ);
+  screenGroup.add(bottomBar);
+  roomGroup.add(screenGroup);
+
+  // Máy chiếu treo trần phía trên lối đi cắt ngang giữa (X = 0.45, Z = 1.15, Y = 2.60) chiếu thẳng tới Mặt A
+  const projGroup = new THREE.Group();
+  const projBody = new THREE.Mesh(
+    new THREE.BoxGeometry(0.34, 0.11, 0.28),
+    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.2 })
+  );
+  projBody.position.set(screenX, 2.58, 1.15);
+  projGroup.add(projBody);
+
+  const projPole = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.02, 0.02, 0.32, 12),
+    darkMetalMat
+  );
+  projPole.position.set(screenX, 2.74, 1.15);
+  projGroup.add(projPole);
+
+  const projLens = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.04, 0.045, 0.05, 16),
+    new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x38bdf8, emissiveIntensity: 0.45 })
+  );
+  projLens.rotation.x = Math.PI / 2;
+  projLens.position.set(screenX, 2.58, 1.31);
+  projGroup.add(projLens);
+
+  // Tia chiếu mờ định hướng tới màn chiếu trên Mặt A
+  const beamGeo = new THREE.CylinderGeometry(0.05, 1.35, 4.4, 4, 1, true);
+  const beamMat = new THREE.MeshBasicMaterial({
+    color: 0x38bdf8,
+    transparent: true,
+    opacity: 0.07,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const beam = new THREE.Mesh(beamGeo, beamMat);
+  beam.rotation.x = -Math.PI / 2;
+  beam.rotation.y = Math.PI / 4;
+  beam.position.set(screenX, 2.02, 3.45);
+  projGroup.add(beam);
+  roomGroup.add(projGroup);
+
   // 7. Far Wall (Z = -halfL, top in 2D: Left Window + AC #2 + Right Balcony Door/Glass)
   const farWall = new THREE.Mesh(
     new THREE.BoxGeometry(ROOM_WIDTH, ROOM_HEIGHT, wallT),
